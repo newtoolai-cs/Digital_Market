@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scale=no">
+<title>TikTok Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cyan-glow: #00e5ff;
+    --bg-gradient-top: #00c6fb;
+    --bg-gradient-bottom: #005bea;
+    --slider-track: #4a7a9b;
+    --profile-bg: #fff;
+    --tiktok-pink: #ff2d55;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #000;
+  }
+
+  .phone-frame {
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    max-height: 932px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* ============================================
+     SHARED PROFILE STYLES
+     ============================================ */
+  .profile-name-top {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    width: 100%;
+  }
+
+  .profile-name-top .edit-btn {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 3px 14px;
+    background: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .profile-name-top .menu-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #888;
+  }
+
+  .profile-handle {
+    font-size: 14px;
+    color: #888;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  /* Avatar with profile pic */
+  .avatar-wrap {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .avatar-wrap .pfp {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: linear-gradient(135deg, #f8a4c8, #c084fc, #818cf8);
+  }
+
+  /* SVG-based profile pic simulation */
+  .pfp-circle {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pfp-circle svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .avatar-wrap .plus-badge {
+    position: absolute;
+    bottom: -2px;
+    right: 30px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #00e5ff;
+    border: 2.5px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .avatar-wrap .plus-badge::after {
+    content: '+';
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+
+  .stat-item {
+    text-align: center;
+    flex: 1;
+    position: relative;
+  }
+
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: #e0e0e0;
+  }
+
+  .stat-item .num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: #1a1a1a;
+    display: block;
+  }
+
+  .stat-item .label {
+    font-size: 11px;
+    color: #888;
+    font-weight: 500;
+  }
+
+  /* Pink circle highlight on followers */
+  .stat-item.circled .num {
+    position: relative;
+  }
+
+  .stat-item.circled::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 52px;
+    height: 52px;
+    border: 2.5px solid #ff6b9d;
+    border-radius: 50%;
+    animation: circleGrow 1.2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes circleGrow {
+    0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+    60% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+
+  /* Bio area */
+  .bio-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .add-bio-btn {
+    font-size: 13px;
+    color: #888;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 5px 16px;
+    background: #fff;
+    font-weight: 500;
+  }
+
+  .bio-link {
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .bio-link .link-icon {
+    font-size: 12px;
+  }
+
+  /* TikTok Studio bar */
+  .studio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    width: 100%;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 0;
+  }
+
+  .studio-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    white-space: nowrap;
+  }
+
+  .studio-item .ico {
+    font-size: 14px;
+    color: var(--tiktok-pink);
+  }
+
+  .studio-item:not(:last-child)::after {
+    content: '|';
+    margin-left: 12px;
+    color: #e0e0e0;
+    font-weight: 300;
+  }
+
+  /* Tabs row */
+  .tabs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    padding: 8px 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .tab-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 18px;
+  }
+
+  .tab-icon.active {
+    color: #1a1a1a;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 4px;
+  }
+
+  /* Red arrows */
+  .red-arrows {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin: 2px 0 4px;
+  }
+
+  .red-arrows svg {
+    width: 22px;
+    height: 22px;
+    fill: #ff0040;
+    animation: arrowBounce 0.8s ease-in-out infinite;
+  }
+
+  .red-arrows svg:nth-child(2) { animation-delay: 0.15s; }
+
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .btn-profile {
+    padding: 8px 20px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1a1a1a;
+  }
+
+  .bio-text {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  /* ============================================
+     VIDEO GRID — Realistic Thumbnails
+     ============================================ */
+  .video-grid {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    overflow: hidden;
+  }
+
+  .video-thumb {
+    aspect-ratio: 9/13;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Each thumb gets a unique realistic gradient to look like actual video screenshots */
+  .video-thumb.t1 {
+    background: linear-gradient(160deg, #2a1a3e 0%, #1a1028 30%, #d4a574 50%, #8b6549 60%, #2a1a3e 80%, #1a0e2e 100%);
+  }
+  .video-thumb.t2 {
+    background: linear-gradient(180deg, #0a0a18 0%, #0d1530 20%, #1a2a50 40%, #8ca0b8 55%, #d4c8a0 65%, #2a2020 80%, #0a0a18 100%);
+  }
+  .video-thumb.t3 {
+    background: linear-gradient(150deg, #1a1028 0%, #2e1a40 20%, #6b3a8a 40%, #c084fc 50%, #8b5ca0 60%, #2e1a40 80%, #1a1028 100%);
+  }
+  .video-thumb.t4 {
+    background: linear-gradient(170deg, #3d1a1a 0%, #6b2a2a 25%, #d49a7a 45%, #b8806a 55%, #5a2a2a 75%, #2a1010 100%);
+  }
+  .video-thumb.t5 {
+    background: linear-gradient(165deg, #0a0a1e 0%, #1a1040 25%, #402060 40%, #c060a0 50%, #e080c0 55%, #402060 75%, #0a0a1e 100%);
+  }
+  .video-thumb.t6 {
+    background: linear-gradient(155deg, #0e1a2e 0%, #1a3050 25%, #2a5080 45%, #60a0d0 55%, #1a3050 75%, #0e1a2e 100%);
+  }
+  .video-thumb.t7 {
+    background: linear-gradient(175deg, #2a1a10 0%, #5a3a20 20%, #c89060 45%, #e8b080 55%, #5a3a20 80%, #2a1a10 100%);
+  }
+  .video-thumb.t8 {
+    background: linear-gradient(160deg, #180828 0%, #30105a 25%, #6020a0 40%, #a050e0 50%, #30105a 75%, #180828 100%);
+  }
+  .video-thumb.t9 {
+    background: linear-gradient(150deg, #1a0a0a 0%, #4a1a2a 20%, #8a3050 40%, #d06080 50%, #8a3050 65%, #2a0a1a 85%, #1a0a0a 100%);
+  }
+
+  /* Subtle person-like silhouette overlay on some thumbs */
+  .video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 40% 25% at 50% 30%, rgba(200,160,140,0.25) 0%, transparent 100%),
+      radial-gradient(ellipse 50% 45% at 50% 65%, rgba(100,60,80,0.15) 0%, transparent 100%);
+    z-index: 1;
+  }
+
+  /* Light reflection / depth */
+  .video-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.2) 100%);
+    z-index: 2;
+  }
+
+  .video-thumb .pinned {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--tiktok-pink);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    z-index: 10;
+    letter-spacing: 0.3px;
+  }
+
+  .video-thumb .drafts-label {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 10;
+  }
+
+  .video-thumb .views {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 10;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  }
+
+  .video-thumb .views svg {
+    width: 14px;
+    height: 14px;
+    fill: #fff;
+  }
+
+  /* ============================================
+     SCENE 1 — TikTok Profile (Before)
+     ============================================ */
+  .scene-1 {
+    position: absolute;
+    inset: 0;
+    background: var(--profile-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1;
+    z-index: 30;
+    transition: opacity 0.5s ease;
+  }
+  .scene-1.hidden { opacity: 0; pointer-events: none; z-index: 1; }
+
+  .profile-section {
+    width: 100%;
+    padding: 14px 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ============================================
+     SCENE 2 — Upgrade Menu
+     ============================================ */
+  .scene-2 {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--bg-gradient-top), var(--bg-gradient-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+    padding: 40px 28px;
+  }
+  .scene-2.active { opacity: 1; z-index: 30; }
+
+  .upgrade-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 36px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+    text-shadow:
+      -2px -2px 0 #1a1a1a,
+       2px -2px 0 #1a1a1a,
+      -2px  2px 0 #1a1a1a,
+       2px  2px 0 #1a1a1a,
+       0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  .slider-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 36px 28px;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .slider-group .slider-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+  }
+
+  .slider-track {
+    width: 100%;
+    height: 42px;
+    border-radius: 21px;
+    background: var(--slider-track);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slider-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 21px;
+    width: 0%;
+    transition: width 3.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slider-fill.likes { background: linear-gradient(90deg, #b800e6, #e040fb); }
+  .slider-fill.followers { background: linear-gradient(90deg, #1a00cc, #6200ea); }
+  .slider-fill.comments { background: linear-gradient(90deg, #00c853, #76ff03); }
+
+  .slider-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0%;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    transition: left 3.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+    margin-left: 4px;
+  }
+
+  .slider-fill.active { width: 75%; }
+  .slider-thumb.active { left: calc(75% - 38px); }
+
+  /* ============================================
+     SCENE 3 — Profile (After)
+     ============================================ */
+  .scene-3 {
+    position: absolute;
+    inset: 0;
+    background: var(--profile-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+    border: 4px solid transparent;
+  }
+  .scene-3.active {
+    opacity: 1;
+    z-index: 30;
+    border-color: var(--cyan-glow);
+    box-shadow: inset 0 0 30px rgba(0, 229, 255, 0.15);
+    animation: borderGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes borderGlow {
+    0% { border-color: #00e5ff; box-shadow: inset 0 0 20px rgba(0,229,255,0.1), 0 0 15px rgba(0,229,255,0.2); }
+    100% { border-color: #00b8d4; box-shadow: inset 0 0 30px rgba(0,229,255,0.2), 0 0 25px rgba(0,229,255,0.3); }
+  }
+
+  /* Green dot on avatar (upgraded) */
+  .avatar-wrap.upgraded .plus-badge {
+    background: #39ff14;
+  }
+
+  .avatar-wrap.upgraded .plus-badge::after {
+    content: '✓';
+    font-size: 12px;
+  }
+
+  /* Replay button */
+  .replay-btn {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: linear-gradient(135deg, #00e5ff, #005bea);
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,91,234,0.4);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.2s ease;
+  }
+
+  .replay-btn.visible { opacity: 1; }
+  .replay-btn:hover { transform: translateX(-50%) scale(1.05); }
+  .replay-btn:active { transform: translateX(-50%) scale(0.97); }
+</style>
+</head>
+<body>
+
+<div class="phone-frame" id="phoneFrame">
+
+  <!-- ==================== SCENE 1 ==================== -->
+  <div class="scene-1" id="scene1">
+    <div class="profile-section">
+      <!-- Avatar with PFP -->
+      <div class="avatar-wrap">
+        <div class="pfp-circle">
+          <svg viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8a4c8"/>
+                <stop offset="50%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+              <radialGradient id="skinGrad1" cx="0.5" cy="0.35" r="0.35">
+                <stop offset="0%" stop-color="#e8c4a0"/>
+                <stop offset="100%" stop-color="#c8946a"/>
+              </radialGradient>
+              <radialGradient id="hairGrad1" cx="0.5" cy="0.25" r="0.45">
+                <stop offset="0%" stop-color="#2a1a0e"/>
+                <stop offset="100%" stop-color="#1a0e06"/>
+              </radialGradient>
+            </defs>
+            <circle cx="46" cy="46" r="46" fill="url(#bgGrad1)"/>
+            <!-- Hair back -->
+            <ellipse cx="46" cy="34" rx="28" ry="26" fill="url(#hairGrad1)"/>
+            <!-- Face -->
+            <ellipse cx="46" cy="38" rx="18" ry="20" fill="url(#skinGrad1)"/>
+            <!-- Hair front -->
+            <path d="M28 30 Q32 18 46 16 Q60 18 64 30 Q62 24 54 22 Q46 20 38 22 Q30 24 28 30Z" fill="#1a0e06"/>
+            <!-- Eyes -->
+            <ellipse cx="39" cy="37" rx="2.5" ry="2.8" fill="#1a0e06"/>
+            <ellipse cx="53" cy="37" rx="2.5" ry="2.8" fill="#1a0e06"/>
+            <circle cx="40" cy="36.5" r="0.8" fill="#fff" opacity="0.7"/>
+            <circle cx="54" cy="36.5" r="0.8" fill="#fff" opacity="0.7"/>
+            <!-- Nose -->
+            <ellipse cx="46" cy="42" rx="2" ry="1.5" fill="#c8946a" opacity="0.5"/>
+            <!-- Lips -->
+            <path d="M41 47 Q43 49 46 49.5 Q49 49 51 47" stroke="#c06070" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M42 47.5 Q46 50.5 50 47.5" fill="#d07080" opacity="0.6"/>
+            <!-- Body/shoulders -->
+            <path d="M24 72 Q26 58 46 56 Q66 58 68 72 L68 92 L24 92 Z" fill="#1a6040"/>
+            <!-- Hair flowing down sides -->
+            <path d="M22 34 Q18 40 20 56 Q22 52 24 42 Q24 36 22 34Z" fill="#1a0e06"/>
+            <path d="M70 34 Q74 40 72 56 Q70 52 68 42 Q68 36 70 34Z" fill="#1a0e06"/>
+            <!-- Earrings -->
+            <circle cx="27" cy="42" r="1.5" fill="#ffd700" opacity="0.8"/>
+            <circle cx="65" cy="42" r="1.5" fill="#ffd700" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="plus-badge"></div>
+      </div>
+
+      <div class="profile-name-top">
+        Marco Bonetti <span style="font-size:14px;color:#aaa;">▾</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="profile-handle">@marco.bonetti</div>
+
+      <!-- Red arrows pointing to stats -->
+      <div class="red-arrows">
+        <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z" transform="rotate(180 12 12)"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z" transform="rotate(180 12 12)"/></svg>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="num">1</span>
+          <span class="label">Following</span>
+        </div>
+        <div class="stat-item circled">
+          <span class="num">1</span>
+          <span class="label">Followers</span>
+        </div>
+        <div class="stat-item">
+          <span class="num">1</span>
+          <span class="label">Likes</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-profile">Edit profile</div>
+        <div class="btn-profile">Add friends</div>
+      </div>
+
+      <div class="bio-text">more likes and more followers!</div>
+    </div>
+
+    <!-- Studio bar -->
+    <div class="studio-bar">
+      <div class="studio-item"><span class="ico">🎬</span> TikTok Studio</div>
+      <div class="studio-item"><span class="ico">📦</span> Your orders</div>
+      <div class="studio-item"><span class="ico">💰</span> Balance</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-row">
+      <div class="tab-icon active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.4"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9zM13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.4"><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="11" y="3" width="2" height="18" rx="1"/></svg>
+      </div>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="video-grid">
+      <div class="video-thumb t1"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>2.1M</span></div>
+      <div class="video-thumb t2"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>5.3M</span></div>
+      <div class="video-thumb t3"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>9.2M</span></div>
+      <div class="video-thumb t4"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>27.2K</span></div>
+      <div class="video-thumb t5"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>100.5K</span></div>
+      <div class="video-thumb t6"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>15.3K</span></div>
+      <div class="video-thumb t7"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>8.7K</span></div>
+      <div class="video-thumb t8"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>42.1K</span></div>
+      <div class="video-thumb t9"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>3.4K</span></div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 2 ==================== -->
+  <div class="scene-2" id="scene2">
+    <div class="upgrade-title">UPGRADE MENU</div>
+    <div class="slider-card">
+      <div class="slider-group">
+        <div class="slider-label">LIKES</div>
+        <div class="slider-track"><div class="slider-fill likes" id="fillLikes"></div><div class="slider-thumb" id="thumbLikes"></div></div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">FOLLOWERS</div>
+        <div class="slider-track"><div class="slider-fill followers" id="fillFollowers"></div><div class="slider-thumb" id="thumbFollowers"></div></div>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">COMMENTS</div>
+        <div class="slider-track"><div class="slider-fill comments" id="fillComments"></div><div class="slider-thumb" id="thumbComments"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCENE 3 ==================== -->
+  <div class="scene-3" id="scene3">
+    <div class="profile-section">
+      <div class="avatar-wrap upgraded">
+        <div class="pfp-circle">
+          <svg viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgGrad2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8a4c8"/>
+                <stop offset="50%" stop-color="#c084fc"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+              <radialGradient id="skinGrad2" cx="0.5" cy="0.35" r="0.35">
+                <stop offset="0%" stop-color="#e8c4a0"/>
+                <stop offset="100%" stop-color="#c8946a"/>
+              </radialGradient>
+              <radialGradient id="hairGrad2" cx="0.5" cy="0.25" r="0.45">
+                <stop offset="0%" stop-color="#2a1a0e"/>
+                <stop offset="100%" stop-color="#1a0e06"/>
+              </radialGradient>
+            </defs>
+            <circle cx="46" cy="46" r="46" fill="url(#bgGrad2)"/>
+            <ellipse cx="46" cy="34" rx="28" ry="26" fill="url(#hairGrad2)"/>
+            <ellipse cx="46" cy="38" rx="18" ry="20" fill="url(#skinGrad2)"/>
+            <path d="M28 30 Q32 18 46 16 Q60 18 64 30 Q62 24 54 22 Q46 20 38 22 Q30 24 28 30Z" fill="#1a0e06"/>
+            <ellipse cx="39" cy="37" rx="2.5" ry="2.8" fill="#1a0e06"/>
+            <ellipse cx="53" cy="37" rx="2.5" ry="2.8" fill="#1a0e06"/>
+            <circle cx="40" cy="36.5" r="0.8" fill="#fff" opacity="0.7"/>
+            <circle cx="54" cy="36.5" r="0.8" fill="#fff" opacity="0.7"/>
+            <ellipse cx="46" cy="42" rx="2" ry="1.5" fill="#c8946a" opacity="0.5"/>
+            <path d="M41 47 Q43 49 46 49.5 Q49 49 51 47" stroke="#c06070" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M42 47.5 Q46 50.5 50 47.5" fill="#d07080" opacity="0.6"/>
+            <path d="M24 72 Q26 58 46 56 Q66 58 68 72 L68 92 L24 92 Z" fill="#1a6040"/>
+            <path d="M22 34 Q18 40 20 56 Q22 52 24 42 Q24 36 22 34Z" fill="#1a0e06"/>
+            <path d="M70 34 Q74 40 72 56 Q70 52 68 42 Q68 36 70 34Z" fill="#1a0e06"/>
+            <circle cx="27" cy="42" r="1.5" fill="#ffd700" opacity="0.8"/>
+            <circle cx="65" cy="42" r="1.5" fill="#ffd700" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="plus-badge"></div>
+      </div>
+
+      <div class="profile-name-top">
+        Marco Bonetti <span style="font-size:14px;color:#aaa;">▾</span>
+        <span class="edit-btn">Edit</span>
+      </div>
+      <div class="profile-handle">@marco.bonetti</div>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="num" id="countFollowing">288</span>
+          <span class="label">Following</span>
+        </div>
+        <div class="stat-item">
+          <span class="num" id="countFollowers">1</span>
+          <span class="label">Followers</span>
+        </div>
+        <div class="stat-item">
+          <span class="num" id="countLikes">1</span>
+          <span class="label">Likes</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <div class="btn-profile">Edit profile</div>
+        <div class="btn-profile">Add friends</div>
+      </div>
+
+      <div class="bio-text">more likes and more followers!</div>
+    </div>
+
+    <div class="studio-bar">
+      <div class="studio-item"><span class="ico">🎬</span> TikTok Studio</div>
+      <div class="studio-item"><span class="ico">📦</span> Your orders</div>
+      <div class="studio-item"><span class="ico">💰</span> Balance</div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tab-icon active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.4"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9zM13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="tab-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" opacity="0.4"><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="11" y="3" width="2" height="18" rx="1"/></svg>
+      </div>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-thumb t1"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>2.1M</span></div>
+      <div class="video-thumb t2"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>5.3M</span></div>
+      <div class="video-thumb t3"><span class="pinned">Pinned</span><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>9.2M</span></div>
+      <div class="video-thumb t4"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>27.2K</span></div>
+      <div class="video-thumb t5"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>100.5K</span></div>
+      <div class="video-thumb t6"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>15.3K</span></div>
+      <div class="video-thumb t7"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>8.7K</span></div>
+      <div class="video-thumb t8"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>42.1K</span></div>
+      <div class="video-thumb t9"><span class="views"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>3.4K</span></div>
+    </div>
+  </div>
+
+  <button class="replay-btn" id="replayBtn" onclick="restartAnimation()">↻ Replay</button>
+</div>
+
+<script>
+const scene1 = document.getElementById('scene1');
+const scene2 = document.getElementById('scene2');
+const scene3 = document.getElementById('scene3');
+const replayBtn = document.getElementById('replayBtn');
+
+const fillLikes = document.getElementById('fillLikes');
+const fillFollowers = document.getElementById('fillFollowers');
+const fillComments = document.getElementById('fillComments');
+const thumbLikes = document.getElementById('thumbLikes');
+const thumbFollowers = document.getElementById('thumbFollowers');
+const thumbComments = document.getElementById('thumbComments');
+
+const countFollowingEl = document.getElementById('countFollowing');
+const countFollowersEl = document.getElementById('countFollowers');
+const countLikesEl = document.getElementById('countLikes');
+
+function formatNumber(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+  return Math.round(n).toString();
+}
+
+function animateCount(el, from, to, duration) {
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = from + (to - from) * eased;
+    el.textContent = formatNumber(current);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+let timeouts = [];
+function clearAllTimeouts() { timeouts.forEach(t => clearTimeout(t)); timeouts = []; }
+function scheduleTimeout(fn, delay) { const id = setTimeout(fn, delay); timeouts.push(id); return id; }
+
+function restartAnimation() {
+  clearAllTimeouts();
+  scene1.classList.remove('hidden');
+  scene2.classList.remove('active');
+  scene3.classList.remove('active');
+  replayBtn.classList.remove('visible');
+  fillLikes.classList.remove('active');
+  fillFollowers.classList.remove('active');
+  fillComments.classList.remove('active');
+  thumbLikes.classList.remove('active');
+  thumbFollowers.classList.remove('active');
+  thumbComments.classList.remove('active');
+  countFollowingEl.textContent = '288';
+  countFollowersEl.textContent = '1';
+  countLikesEl.textContent = '1';
+  runSequence();
+}
+
+function runSequence() {
+  scheduleTimeout(() => {
+    scene1.classList.add('hidden');
+    scene2.classList.add('active');
+  }, 4500);
+
+  scheduleTimeout(() => { fillLikes.classList.add('active'); thumbLikes.classList.add('active'); }, 6000);
+  scheduleTimeout(() => { fillFollowers.classList.add('active'); thumbFollowers.classList.add('active'); }, 8000);
+  scheduleTimeout(() => { fillComments.classList.add('active'); thumbComments.classList.add('active'); }, 10000);
+
+  scheduleTimeout(() => {
+    scene2.classList.remove('active');
+    scene3.classList.add('active');
+    scheduleTimeout(() => {
+      animateCount(countFollowersEl, 500, 18400000, 16000);
+      animateCount(countLikesEl, 1700, 64500000, 16000);
+    }, 600);
+  }, 14000);
+
+  scheduleTimeout(() => { replayBtn.classList.add('visible'); }, 31000);
+}
+
+scheduleTimeout(() => runSequence(), 500);
+</script>
+
+</body>
+</html>
